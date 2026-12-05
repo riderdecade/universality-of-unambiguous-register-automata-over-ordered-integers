@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Universality of unambiguous register automata over the ordered integers: a Lean 4 formalization (TCS-0136)"
+type: software
+authors:
+  - name: "The TCS0136 Authors"
+license: Apache-2.0
+keywords:
+  - register automata
+  - universality
+  - unambiguity
+  - PSPACE
+  - Lean 4

@@ -1,0 +1,15 @@
+name = "RegisterAutomata"
+description = "Universality of unambiguous register automata over the ordered integers is decidable and PSPACE-complete (TCS-0136)"
+license = "Apache-2.0"
+defaultTargets = ["RegisterAutomata"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
+
+[[lean_lib]]
+name = "RegisterAutomata"

@@ -1,0 +1,21 @@
+name: Verify
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: "true"
+      - name: Check theorem statements, axioms and kernel replay
+        run: scripts/verify.sh
+        env:
+          LEAN_NUM_THREADS: "2"
