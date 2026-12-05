@@ -1,2 +1,3 @@
 import RegisterAutomata.Results
 import RegisterAutomata.Example
+import RegisterAutomata.Atlas.Final

@@ -19,6 +19,9 @@ example : PSpace.UniversalityPSPACEComplete := PSpace.universality_pspaceComplet
 
 example : PSpace.UniversalityDecidableByTM := PSpace.universality_decidable_by_tm
 
+/-- The statement of TCS-0136 in the TCS500 atlas (see `Atlas/AtlasDefs.lean`). -/
+example : AtlasA.TCS0136 := Atlas.atlas_tcs0136
+
 /-! ### Axioms -/
 
 def mainTheorems : List Name :=
@@ -29,6 +32,7 @@ def mainTheorems : List Name :=
    ``RegisterAutomata.WireAutomaton.universality_decidability,
    ``RegisterAutomata.CompactWire.compact_integer_universality_primrec,
    ``RegisterAutomata.BottomWire.bottom_universality_primrec,
+   ``RegisterAutomata.Atlas.atlas_tcs0136,
    ``RegisterAutomata.Example.lastDatum_unambiguous,
    ``RegisterAutomata.Example.lastDatum_universal]
 

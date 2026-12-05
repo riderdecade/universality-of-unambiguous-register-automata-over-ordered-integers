@@ -30,9 +30,10 @@
 >   证明是正确的，由 Lean 机械验证。
 > - **还没有任何人检查：**这些定义是否真的就是 Quaas 提出的那个问题。目前没有人类
 >   专家审查过。如果某个定义有细微偏差，定理回答的就是一个略有不同的问题。
-> - **尚未与 TCS500 的 Lean 版本打通：**TCS500 网站对这道题有它自己的 Lean 陈述，
->   使用了不同的机器模型和输入格式。我们预期两者等价，但还没有证明，所以本仓库
->   目前不能算作解决了那条 Lean 陈述。详见 [docs/benchmark.md](docs/benchmark.md)。
+> - **已与 TCS500 的 Lean 版本打通：**TCS500 网站对这道题有它自己的 Lean 陈述，
+>   使用了不同的机器模型和输入格式。本仓库也证明了它（`RegisterAutomata.Atlas.atlas_tcs0136`），
+>   用到的是对方定义的原样拷贝。对方的陈述是否忠实于问题本身，同样需要人类专家审查。
+>   详见 [docs/benchmark.md](docs/benchmark.md)。
 > - **不主张优先权：**我们没有通过文献检索来确认是否有人更早做过。
 
 ## 问题是什么
@@ -135,16 +136,16 @@ lake env lean scripts/KernelReplay.lean
 | --- | --- | --- |
 | 模型 | 有限字母表、任意多寄存器且初值为 0、`=` 与 `<` 守卫、常量、猜测、按完整运行定义无歧义 | 相同 |
 | 主要目标 | 可判定性；紧复杂度分类是后续问题 | 可判定性**和** PSPACE 完全性 |
-| Lean 陈述 | [`AtlasA.TCS0136`](https://github.com/vaclavrozhon/atlas/blob/ef13e623eee2c6fdc4e65c769774b02d034de743/Atlas500/GroupA/Trees.lean#L107)，使用它自己的机器模型和输入编码 | 自己的陈述，基于 Mathlib 的机器模型 |
+| Lean 陈述 | [`AtlasA.TCS0136`](https://github.com/vaclavrozhon/atlas/blob/ef13e623eee2c6fdc4e65c769774b02d034de743/Atlas500/GroupA/Trees.lean#L107)，使用它自己的机器模型和输入编码 | 已证明为 `Atlas.atlas_tcs0136`；上面的主要定理则基于 Mathlib 的机器模型 |
 
-文字定义一致。两个 Lean 陈述预期等价，但**尚未在 Lean 中证明**。具体差异见
-[docs/benchmark.md](docs/benchmark.md)。
+文字定义一致，并且 atlas 自己的 Lean 陈述在本仓库中也已证明：对方的定义被原样拷贝到
+[`Atlas/AtlasDefs.lean`](RegisterAutomata/Atlas/AtlasDefs.lean)，`scripts/verify.sh`
+会检查 `AtlasA.TCS0136` 成立。做法见 [docs/benchmark.md](docs/benchmark.md)。
 
 ## 尚未确立的内容
 
 - 定义与证明的专家审查；
 - 相对已有文献的优先权；
-- atlas 的 Lean 声明 `AtlasA.TCS0136`；
 - 寄存器初值为空的变体的复杂度（只证明了可判定性）；
 - 无猜测自动机的 PSPACE 难性（上界对它们成立）。
 

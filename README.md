@@ -31,10 +31,11 @@ Seminar 21452 · formalized in Lean 4 with Mathlib
 > - **Not checked by anyone yet:** that those definitions really mean the question
 >   Quaas asked. No human expert has reviewed them. If a definition is subtly
 >   off, the theorems would answer a slightly different question.
-> - **Not yet connected to the TCS500 Lean version:** the TCS500 site has its own
->   Lean statement of this problem, written with a different machine model and
->   input format. We expect the two to be equivalent but have not proved it, so
->   this repository does not yet count as solving that statement.
+> - **Connected to the TCS500 Lean version:** the TCS500 site has its own Lean
+>   statement of this problem, with a different machine model and input format.
+>   It is proved here too (`RegisterAutomata.Atlas.atlas_tcs0136`), using copies
+>   of their definitions. Whether their statement says what the problem means is
+>   again a question for human review.
 >   See [docs/benchmark.md](docs/benchmark.md).
 > - **No claim to be first:** we have not searched the literature to establish
 >   priority.
@@ -153,6 +154,7 @@ Names are in the namespace `RegisterAutomata`.
 | `WireAutomaton.universality_decidability` | a primitive recursive decision function | [Wire/Decidability](RegisterAutomata/Wire/Decidability.lean) |
 | `CompactWire.compact_integer_universality_primrec` | the same, by the construction used for the space bound | [Compact/CompactWireDecisionComputable](RegisterAutomata/Compact/CompactWireDecisionComputable.lean) |
 | `BottomWire.bottom_universality_primrec` | decidable also when registers start empty | [Bottom/BottomWireDecision](RegisterAutomata/Bottom/BottomWireDecision.lean) |
+| `Atlas.atlas_tcs0136` | the TCS500 atlas's own Lean statement `AtlasA.TCS0136` | [Atlas/Final](RegisterAutomata/Atlas/Final.lean) |
 
 How the proofs work: [docs/proof-overview.md](docs/proof-overview.md). A
 pen-and-paper decidability proof: [docs/decidability-proof.md](docs/decidability-proof.md).
@@ -163,17 +165,18 @@ pen-and-paper decidability proof: [docs/decidability-proof.md](docs/decidability
 | --- | --- | --- |
 | Model | finite alphabet, any number of registers starting at 0, guards over `=` and `<`, constants, guessing, unambiguity on full runs | the same |
 | Main target | decidability; a tight complexity bound is a further question | decidability **and** PSPACE-completeness |
-| Lean statement | [`AtlasA.TCS0136`](https://github.com/vaclavrozhon/atlas/blob/ef13e623eee2c6fdc4e65c769774b02d034de743/Atlas500/GroupA/Trees.lean#L107), with its own machine model and input code | its own statement, over Mathlib's machines |
+| Lean statement | [`AtlasA.TCS0136`](https://github.com/vaclavrozhon/atlas/blob/ef13e623eee2c6fdc4e65c769774b02d034de743/Atlas500/GroupA/Trees.lean#L107), with its own machine model and input code | proved as `Atlas.atlas_tcs0136`; the main statements above use Mathlib's machines |
 
-The written definitions agree. The two Lean statements are expected to be
-equivalent, but **this has not been proved in Lean**. See
-[docs/benchmark.md](docs/benchmark.md) for the exact differences.
+The written definitions agree, and the atlas's own Lean statement is proved in
+this repository: the atlas's definitions are copied unchanged into
+[`Atlas/AtlasDefs.lean`](RegisterAutomata/Atlas/AtlasDefs.lean), and
+`scripts/verify.sh` checks that `AtlasA.TCS0136` follows. How this is done:
+[docs/benchmark.md](docs/benchmark.md).
 
 ## What is not established
 
 - Expert review of definitions and proofs.
 - Priority over earlier literature.
-- The atlas's Lean declaration `AtlasA.TCS0136`.
 - The complexity of the variant whose registers start empty (only decidability).
 - PSPACE-hardness for automata without guessing (the upper bound covers them).
 
@@ -195,6 +198,7 @@ RegisterAutomata/
   Bottom/          the variant with initially empty registers
   PSpace/          Turing machines, a small verified programming language,
                    membership (Membership/) and hardness (Hardness/)
+  Atlas/           the TCS500 atlas's Lean statement and its proof
 scripts/           verification
 docs/              problem, proof overview, written proof, atlas comparison
 ```

@@ -4,8 +4,8 @@
 
 1. Review [`RegisterAutomata/Statement/`](RegisterAutomata/Statement/) and
    [docs/problem.md](docs/problem.md) against the literature.
-2. Prove the TCS500 atlas statement `AtlasA.TCS0136` from the theorems here; see
-   [docs/benchmark.md](docs/benchmark.md).
+2. Compare [`Atlas/AtlasDefs.lean`](RegisterAutomata/Atlas/AtlasDefs.lean) with
+   the original files of the TCS500 atlas (see [docs/benchmark.md](docs/benchmark.md)).
 3. Write a pen-and-paper version of the complexity proof.
 4. Settle the complexity of the variant whose registers start empty.
 5. Settle PSPACE-hardness for automata without guessing.

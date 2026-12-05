@@ -53,6 +53,14 @@ belongs to the language (`PSpace.Hard.Correct.red_universal_iff`), and its
 description is computed in polynomial time
 (`PSpace.Hard.Encoder.redBits_polyTime`).
 
+## 5. The statement in the TCS500 atlas
+
+The atlas states decidability for its own Turing machine model and its own input
+code. It is proved in `Atlas/`: a decoder from the atlas code to the description
+used here (computable), Mathlib's translation of partial recursive functions to
+single-tape machines, and a simulation of those machines on the atlas's model.
+See [benchmark.md](benchmark.md).
+
 ## A shorter route to decidability on paper
 
 [decidability-proof.md](decidability-proof.md) proves decidability in a few pages

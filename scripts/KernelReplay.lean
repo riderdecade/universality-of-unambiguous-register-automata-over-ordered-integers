@@ -52,6 +52,7 @@ run_cmd do
   replayRoots env
     [``RegisterAutomata.PSpace.universality_pspaceComplete,
      ``RegisterAutomata.PSpace.universality_decidable_by_tm,
+     ``RegisterAutomata.Atlas.atlas_tcs0136,
      ``RegisterAutomata.WireAutomaton.universality_decidability,
      ``RegisterAutomata.CompactWire.compact_integer_universality_primrec,
      ``RegisterAutomata.BottomWire.bottom_universality_primrec]
